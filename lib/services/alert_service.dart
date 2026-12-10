@@ -3,7 +3,6 @@ import '../models/alert_item.dart';
 import '../models/parking_data.dart';
 
 class AlertService {
-  // Looks at the current data and returns the list of active alerts
   List<AlertItem> buildAlerts(ParkingData data) {
     final alerts = <AlertItem>[];
 
@@ -25,10 +24,10 @@ class AlertService {
       ));
     }
 
-    if (data.slot1 && data.slot2) {
+    if (data.slot1 && data.slot2 && data.slot3) {
       alerts.add(AlertItem(
         title: 'Parking full',
-        message: 'All parking slots are occupied.',
+        message: 'All 3 parking slots are occupied.',
         icon: Icons.block,
         color: Colors.blue,
       ));
